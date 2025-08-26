@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NICKEL — Portfolio</title>
+  <meta name="description" content="Personal portfolio of NICKEL — developer, designer, creator." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#7c5cff; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --gap:18px; --max:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Arial; background:linear-gradient(180deg,#071029 0%, #081227 60%);; color:#e6eef8;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; padding:40px 20px;
+    }
+    .container{max-width:var(--max); margin:0 auto}
+
+    /* 3D Effects */
+    .card, .project, .btn, .logo, .avatar{
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    .card:hover, .project:hover, .btn:hover, .logo:hover, .avatar:hover{
+      transform: translateY(-8px) rotateX(6deg) rotateY(-6deg);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    }
+
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#55d4ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#071227}
+    nav{display:flex;gap:14px}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:10px;transition:transform 0.2s ease}
+    nav a:hover{background:var(--glass); color:#fff; transform: translateY(-2px)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-bottom:34px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:var(--radius); padding:26px}
+    .intro h1{margin:0 0 8px 0;font-size:32px}
+    .intro p{margin:0;color:var(--muted);line-height:1.5}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:12px;background:var(--accent);color:#071227;font-weight:700;text-decoration:none;cursor:pointer}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Sidebar card */
+    .profile{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+    .avatar{width:120px;height:120px;border-radius:18px;background:linear-gradient(180deg,#122033,#0b1728);display:flex;align-items:center;justify-content:center;font-size:28px}
+    .meta{color:var(--muted);font-size:14px}
+
+    /* Projects */
+    section.projects{margin-top:8px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:14px}
+    .project{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .project h3{margin:0 0 8px 0}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* Skills/Contact */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.02);color:var(--muted);font-weight:600;transition:transform 0.3s ease}
+    .skill:hover{transform:scale(1.05) rotate(-2deg)}
+
+    footer{margin-top:32px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .two-col{grid-template-columns:1fr}
+    }
+    @media (max-width:600px){
+      .grid{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      .hero{gap:12px}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .link{color:var(--accent);font-weight:700;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">N</div>
+        <div>
+          <div style="font-weight:800">NICKEL</div>
+          <div class="muted" style="font-size:13px">Frontend &Backend Engineer • Designer</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card intro">
+          <h1>Hi — I’m <span style="color:var(--accent)">Nickel Ngetich</span></h1>
+          <p>I build clean, accessible web apps and delightful user experiences. I love turning ideas into polished products using JavaScript, CSS, and good design.</p>
+
+          <div class="cta">
+            <a class="btn" href="#contact">Work with me</a>
+            <a class="btn ghost" href="#projects">See projects</a>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+            <div class="muted">Available for freelance & full-time</div>
+            <div style="flex:1"></div>
+            <a class="link" href="#">Download Resume</a>
+          </div>
+        </div>
+
+        <aside class="card profile">
+          <div class="avatar">N</div>
+          <div style="font-weight:700">Nickel Ngetich</div>
+          <div class="meta">Based in Nairobi • Open to remote</div>
+
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <a class="btn" href="https://github.com/your-github" target="_blank">GitHub</a>
+            <a class="btn ghost" href="https://linkedin.com/in/your-linkedin" target="_blank">LinkedIn</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects" class="projects">
+        <h2 style="margin:0">Selected Projects</h2>
+        <p class="muted" style="margin-top:6px">A few highlights — click to view (replace placeholders with your live links).</p>
+
+        <div class="grid">
+          <article class="project">
+            <h3>Project One</h3>
+            <div class="muted" style="margin-bottom:8px">Web app • React • Node</div>
+            <p class="muted">Short one-line description of the project that explains the goal and your role.</p>
+            <div style="margin-top:10px" class="tags">
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Vercel</span>
+            </div>
+            <div style="margin-top:12px"><a class="link" href="#">View project →</a></div>
+          </article>
+
+          <article class="project">
+            <h3>Project Two</h3>
+            <div class="muted" style="margin-bottom:8px">Design System • CSS</div>
+            <p class="muted">A compact description of what you built and the impact.</p>
+            <div style="margin-top:10px" class="tags">
+              <span class="tag">CSS</span>
+              <span class="tag">Accessibility</span>
+              <span class="tag">Figma</span>
+            </div>
+            <div style="margin-top:12px"><a class="link" href="#">View project →</a></div>
+          </article>
+
+          <article class="project">
+            <h3>Project Three</h3>
+            <div class="muted" style="margin-bottom:8px">Mobile PWA</div>
+            <p class="muted">Describe the challenge and the measurable result where possible.</p>
+            <div style="margin-top:10px" class="tags">
+              <span class="tag">PWA</span>
+              <span class="tag">Performance</span>
+            </div>
+            <div style="margin-top:12px"><a class="link" href="#">View project →</a></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="two-col">
+        <div class="card">
+          <h3 style="margin-top:0">Skills & Tools</h3>
+          <div class="skills" style="margin-top:12px">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS / SASS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">React</div>
+            <div class="skill">TypeScript</div>
+            <div class="skill">Node.js</div>
+            <div class="skill">Figma</div>
+            <div class="skill">Accessibility</div>
+          </div>
+        </div>
+
+        <div id="contact" class="card">
+          <h3 style="margin-top:0">Contact</h3>
+          <p class="muted">Interested in working together? Send a message.</p>
+
+          <form id="contactForm" style="margin-top:12px" onsubmit="handleSubmit(event)">
+            <div style="display:flex;gap:8px;margin-bottom:8px">
+              <input name="name" placeholder="Your name" required style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit">
+              <input name="email" placeholder="Email" type="email" required style="width:200px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit">
+            </div>
+            <textarea name="message" placeholder="Message" rows="5" required style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit"></textarea>
+
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn" type="submit">Send message</button>
+              <a class="btn ghost" href="mailto:nickelngetich@example.com">Email me</a>
+            </div>
+
+            <div id="success" style="margin-top:10px;display:none;color:#9ee7b8">Thanks — your message looks great!</div>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Nickel — <span class="muted">Built with HTML & CSS</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleSubmit(e){
+      e.preventDefault();
+      // This is a demo placeholder — replace with real backend or form service.
+      const form = e.target;
+      const data = new FormData(form);
+      // simple validation example
+      if(!data.get('email') || !data.get('name')) return alert('Please fill required fields');
+
+      // simulate success
+      document.getElementById('success').style.display = 'block';
+      setTimeout(()=>{
+        document.getElementById('success').style.display = 'none';
+        form.reset();
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
